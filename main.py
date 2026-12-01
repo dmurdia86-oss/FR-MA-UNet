@@ -22,7 +22,7 @@ print(f"Using device: {DEVICE}")
 
 # %% Cell 3
 import segmentation_models_pytorch as smp
-print("✅ SMP installed:", smp.__version__)
+print("SMP installed:", smp.__version__)
 
 
 # %% Cell 4
@@ -165,7 +165,7 @@ class BCSSDatasetFast(Dataset):
         self.cache_file = cache_file
 
         if Path(cache_file).exists():
-            if self.verbose: print(f"✅ Loading cached fuzzy features from {cache_file}...")
+            if self.verbose: print(f"Loading cached fuzzy features from {cache_file}...")
             with open(cache_file, 'rb') as f:
                 data = pickle.load(f)
                 self.features = data['features']
@@ -203,7 +203,7 @@ class BCSSDatasetFast(Dataset):
                     self.features.append(feats)
                     self.masks.append(out_mask)
                 except Exception as ex:
-                    print(f"⚠️ Skipping {img_path.name}: {ex}")
+                    print(f"Skipping {img_path.name}: {ex}")
 
             with open(cache_file, 'wb') as f:
                 pickle.dump({'features': self.features, 'masks': self.masks}, f)
@@ -228,7 +228,7 @@ class BCSSDatasetFast(Dataset):
 
             return x, y
         except Exception as ex:
-            print(f"⚠️ Error loading item {idx}: {ex}")
+            print(f"Error loading item {idx}: {ex}")
             return None
 
 
@@ -313,7 +313,7 @@ def train_model(model, train_loader, val_loader, epochs=20, lr=1e-4):
         print(f"Epoch {e+1}: Train Loss = {tr_loss/len(train_loader):.4f}")
 
     torch.save(model.state_dict(), 'bcss_fuzzyrough_resnet34.pth')
-    print("✅ Model saved as bcss_fuzzyrough_resnet34.pth")
+    print("Model saved as bcss_fuzzyrough_resnet34.pth")
     return model
 
 
